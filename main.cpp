@@ -11,6 +11,7 @@
 
 #include <QApplication>
 #include <QtCore/QLibrary>
+#include <QtCore/QMargins>
 #include <QtCore/QProcess>
 
 #include <QtDebug>
@@ -29,6 +30,8 @@ QString injectorLibPath()
 int main(int argc, char** argv)
 {
 	QApplication app(argc,argv);
+
+	qRegisterMetaType<QMargins>();
 
 	QStringList args = app.arguments();
 	if (args.size() < 2)
