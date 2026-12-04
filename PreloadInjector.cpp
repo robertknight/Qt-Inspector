@@ -28,7 +28,7 @@ bool PreloadInjector::startAndInject(const QString& program, const QStringList& 
 
 #ifdef Q_OS_MAC
 	QString var = "DYLD_INSERT_LIBRARIES";
-	QStringList currentLibs = env.value(var).split(':', QString::SkipEmptyParts);
+	QStringList currentLibs = env.value(var).split(':', Qt::SkipEmptyParts);
 	currentLibs.prepend(libraryPath);
 	env.insert(var, currentLibs.join(":"));
 #elif defined(Q_OS_LINUX)
