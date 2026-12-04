@@ -104,7 +104,12 @@ void InspectorServer::updateObjectMessage(QObject* object, service::QtObject* me
 			service::QtObject_Property* propertyMessage = message->add_property();
 			propertyMessage->set_name(property.name());
 
-			QByteArray propertyValue = VariantSerializer::encode(property.read(object));
+			QVariant value = property.read(object);
+			if (property.isEnumType())
+			{
+				value = QVariant(value.toInt());
+			}
+			QByteArray propertyValue = VariantSerializer::encode(value);
 			propertyMessage->set_value(std::string(propertyValue.constData(),propertyValue.size()));
 			propertyMessage->set_iswritable(property.isWritable());
 		}
