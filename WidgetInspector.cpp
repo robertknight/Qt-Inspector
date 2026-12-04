@@ -71,8 +71,8 @@ WidgetInspector::WidgetInspector(RootObjectList* rootList, QWidget* parent)
 	m_pickButton = new QPushButton(tr("Pick Widget"),this);
 	setWidgetPicker(new DirectWidgetPicker(this));
 
-	QPushButton* flashButton = new QPushButton(tr("Flash Widget"),this);
-	connect(flashButton,SIGNAL(clicked()),this,SLOT(flashWidget()));
+	m_flashButton = new QPushButton(tr("Flash Widget"),this);
+	connect(m_flashButton,SIGNAL(clicked()),this,SLOT(flashWidget()));
 
 	QPushButton* refreshButton = new QPushButton(tr("Refresh Tree"),this);
 	connect(refreshButton,SIGNAL(clicked()),this,SLOT(refreshTree()));
@@ -83,7 +83,7 @@ WidgetInspector::WidgetInspector(RootObjectList* rootList, QWidget* parent)
 	QHBoxLayout* actionLayout = new QHBoxLayout;
 	actionLayout->addStretch();
 	actionLayout->addWidget(m_pickButton);
-	actionLayout->addWidget(flashButton);
+	actionLayout->addWidget(m_flashButton);
 	actionLayout->addWidget(copyToDebuggerButton);
 	actionLayout->addWidget(refreshButton);
 	actionLayout->addWidget(refreshObjectButton);
@@ -139,12 +139,19 @@ void WidgetInspector::flashWidget()
 	}
 	QString newStyle = origStyle + " background-color: red; color: limegreen;";
 
+	m_flashButton->setEnabled(false);
 	object->writeProperty("styleSheet", newStyle);
 
-	QTimer::singleShot(500, [=]() { object->writeProperty("styleSheet", origStyle); });
-	QTimer::singleShot(1000, [=]() { object->writeProperty("styleSheet", newStyle); });
-	QTimer::singleShot(1500, [=]() { object->writeProperty("styleSheet", origStyle); });
-
+	QTimer::singleShot(500, [=]() {
+		object->writeProperty("styleSheet", origStyle);
+	});
+	QTimer::singleShot(1000, [=]() {
+		object->writeProperty("styleSheet", newStyle);
+	});
+	QTimer::singleShot(1500, [=]() {
+		object->writeProperty("styleSheet", origStyle);
+		m_flashButton->setEnabled(true);
+	});
 }
 
 void WidgetInspector::selectionChanged(const QModelIndex& current, const QModelIndex& previous)

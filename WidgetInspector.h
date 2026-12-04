@@ -49,5 +49,6 @@ class WidgetInspector : public QWidget
 		ObjectInspector* m_objectInspector;
 		OutOfProcessClipboard* m_externalClipboard;
 		QPushButton* m_pickButton;
+		QPushButton* m_flashButton;
 };
 
