@@ -17,7 +17,7 @@ foreach(CLASS ${INSPECTOR_LIB_CLASSES})
 endforeach()
 
 add_custom_command(OUTPUT inspector.pb.h inspector.pb.cc
-  COMMAND ${PROTOBUF_PROTOC_EXECUTABLE} --proto_path=${CMAKE_CURRENT_SOURCE_DIR} --cpp_out=dllexport_decl=LIB_QTI_EXPORT:${CMAKE_CURRENT_BINARY_DIR}
+  COMMAND protobuf::protoc --proto_path=${CMAKE_CURRENT_SOURCE_DIR} --cpp_out=dllexport_decl=LIB_QTI_EXPORT:${CMAKE_CURRENT_BINARY_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/inspector.proto
   DEPENDS inspector.proto
 )
@@ -40,7 +40,7 @@ target_link_libraries(QtInspector
 	Qt6::Widgets
 	Qt6::Network
 	Qt6::Core5Compat
-	${PROTOBUF_LIBRARIES}
+	protobuf::libprotobuf
 	${CMAKE_THREAD_LIBS_INIT}
 )
 
