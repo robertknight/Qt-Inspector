@@ -13,7 +13,7 @@
 TargetApplicationProxy::TargetApplicationProxy()
 : m_socket(new QLocalSocket(this))
 {
-	connect(m_socket,SIGNAL(error(QLocalSocket::LocalSocketError)),
+	connect(m_socket,SIGNAL(errorOccurred(QLocalSocket::LocalSocketError)),
 	        this,SLOT(socketError(QLocalSocket::LocalSocketError)));
 	connect(m_socket,SIGNAL(stateChanged(QLocalSocket::LocalSocketState)),
 	        this,SLOT(socketStateChanged(QLocalSocket::LocalSocketState)));
