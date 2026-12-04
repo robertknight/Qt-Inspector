@@ -11,7 +11,13 @@ find_package(Qt6Network REQUIRED)
 find_package(Qt6Widgets REQUIRED)
 find_package(Qt6Core5Compat REQUIRED)
 
-find_package(Protobuf REQUIRED)
+# Prefer protobuf's own CMake config, which links Abseil for protobuf >= 22.
+# Fall back to CMake's FindProtobuf module for older distro packages that
+# don't ship a config.
+find_package(Protobuf CONFIG QUIET)
+if (NOT Protobuf_FOUND)
+  find_package(Protobuf REQUIRED)
+endif()
 find_package(Threads REQUIRED)
 include_directories(${PROTOBUF_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR})
 
