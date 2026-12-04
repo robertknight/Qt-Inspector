@@ -64,8 +64,8 @@ void InspectorServer::readFromSocket(QLocalSocket* socket)
 {
 	QByteArray data = socket->readAll();
 
-	*m_log << "received " << data.count() << " bytes\n";
-	m_messageReader.parse(data.constData(),data.count());
+	*m_log << "received " << data.size() << " bytes\n";
+	m_messageReader.parse(data.constData(),data.size());
 
 	*m_log << "have " << m_messageReader.messageCount() << " requests pending\n";
 
@@ -76,15 +76,15 @@ void InspectorServer::readFromSocket(QLocalSocket* socket)
 		service::InspectorRequest request;
 		service::InspectorResponse response;
 
-		request.ParseFromArray(message.constData(),message.count());
+		request.ParseFromArray(message.constData(),message.size());
 		handleRequest(request,&response);
 
-		QByteArray responseData(response.ByteSize(),0);
-		response.SerializeToArray(responseData.data(),responseData.count());
+		QByteArray responseData(response.ByteSizeLong(),0);
+		response.SerializeToArray(responseData.data(),responseData.size());
 
 		socket->write(NetstringWriter::toMessage(responseData));
 
-		*m_log << "wrote " << responseData.count() << " bytes in response";
+		*m_log << "wrote " << responseData.size() << " bytes in response";
 	}
 }
 
@@ -96,7 +96,7 @@ void InspectorServer::updateObjectMessage(QObject* object, service::QtObject* me
 	message->set_objectname(object->objectName().toUtf8().constData());
 	message->set_address(reinterpret_cast<quintptr>(object));
 
-	if (fetchProperties) 
+	if (fetchProperties)
 	{
 		for (int i=0; i < object->metaObject()->propertyCount(); i++)
 		{
@@ -104,8 +104,13 @@ void InspectorServer::updateObjectMessage(QObject* object, service::QtObject* me
 			service::QtObject_Property* propertyMessage = message->add_property();
 			propertyMessage->set_name(property.name());
 
-			QByteArray propertyValue = VariantSerializer::encode(property.read(object));
-			propertyMessage->set_value(std::string(propertyValue.constData(),propertyValue.count()));
+			QVariant value = property.read(object);
+			if (property.isEnumType())
+			{
+				value = QVariant(value.toInt());
+			}
+			QByteArray propertyValue = VariantSerializer::encode(value);
+			propertyMessage->set_value(std::string(propertyValue.constData(),propertyValue.size()));
 			propertyMessage->set_iswritable(property.isWritable());
 		}
 	}

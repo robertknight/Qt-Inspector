@@ -33,7 +33,16 @@ add_library(
 	inspector.pb.cc
 	${INSPECTOR_LIB_SOURCES}
 )
-target_link_libraries(QtInspector ${QT_LIBRARIES} ${PROTOBUF_LIBRARIES} ${CMAKE_THREAD_LIBS_INIT})
+target_link_libraries(QtInspector
+	Qt6::Core
+	Qt6::Gui
+	Qt6::Concurrent
+	Qt6::Widgets
+	Qt6::Network
+	Qt6::Core5Compat
+	${PROTOBUF_LIBRARIES}
+	${CMAKE_THREAD_LIBS_INIT}
+)
 
 
 if(UNIX)
@@ -42,9 +51,5 @@ elseif(WIN32)
   set(ADD_INCLUDE_FLAG "/FI")
 endif()
 set_source_files_properties(inspector.pb.cc PROPERTIES COMPILE_FLAGS ${ADD_INCLUDE_FLAG}${CMAKE_CURRENT_SOURCE_DIR}/../libQtInspectorExport.h)
-
-if (USE_QT5)
-  qt5_use_modules(QtInspector Concurrent Widgets Network)
-endif()
 
 install(TARGETS QtInspector DESTINATION lib)

@@ -11,6 +11,7 @@
 
 #include <QApplication>
 #include <QtCore/QLibrary>
+#include <QtCore/QMargins>
 #include <QtCore/QProcess>
 
 #include <QtDebug>
@@ -30,8 +31,10 @@ int main(int argc, char** argv)
 {
 	QApplication app(argc,argv);
 
+	qRegisterMetaType<QMargins>();
+
 	QStringList args = app.arguments();
-	if (args.count() < 2)
+	if (args.size() < 2)
 	{
 		qWarning() << "Usage: qtinspector <pid>|<program> (<args>...)";
 		return -1;
@@ -58,7 +61,7 @@ int main(int argc, char** argv)
 		injector.reset(new PreloadInjector);
 #endif
 		QStringList programArgs;
-		for (int i=2; i < args.count(); i++)
+		for (int i=2; i < args.size(); i++)
 		{
 			programArgs << args.at(i);
 		}
@@ -84,7 +87,7 @@ int main(int argc, char** argv)
 
 	if (process.state() == QProcess::Running && !process.waitForFinished())
 	{
-		qWarning() << "Failed to wait for process" << process.pid() << "to exit";
+		qWarning() << "Failed to wait for process" << process.processId() << "to exit";
 	}
 
 	return result;

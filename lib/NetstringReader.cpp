@@ -48,7 +48,7 @@ void NetstringReader::parse(const char* data, int length)
 						m_body.append(data[bytesRead]);
 						if (m_body.length() == m_bodyLength)
 						{
-							m_state = ParseTrailer;	
+							m_state = ParseTrailer;
 							++bytesRead;
 							break;
 						}
@@ -79,7 +79,7 @@ void NetstringReader::parse(const char* data, int length)
 
 int NetstringReader::messageCount()
 {
-	return m_messages.count();
+	return m_messages.size();
 }
 
 QByteArray NetstringReader::nextMessage()

@@ -28,7 +28,7 @@ void DirectWidgetPicker::cancel()
 
 bool DirectWidgetPicker::eventFilter(QObject* watched, QEvent* event)
 {
-	if (event->type() == QEvent::MouseButtonPress)
+	if (event->type() == QEvent::MouseButtonPress && watched->isWidgetType())
 	{
 		// TODO - Map to object proxy
 		QWidget* widget = static_cast<QWidget*>(watched);

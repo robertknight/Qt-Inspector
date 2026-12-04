@@ -9,12 +9,13 @@
 #include <QSortFilterProxyModel>
 #include <QTableView>
 #include <QVBoxLayout>
+#include <QRegularExpression>
 
 ObjectInspector::ObjectInspector(QWidget* parent)
 : QWidget(parent)
 {
 	QVBoxLayout* layout = new QVBoxLayout(this);
-	layout->setMargin(0);
+	layout->setContentsMargins({0,0,0,0});
 
 	m_nameLabel = new QLabel(this);
 	layout->addWidget(m_nameLabel);
@@ -59,7 +60,7 @@ void ObjectInspector::refresh()
 void ObjectInspector::setObject(ObjectProxy::Pointer object)
 {
 	QString labelText;
-	
+
 	if (object)
 	{
 		labelText = QString("%1 [%2] (%3)")
@@ -85,6 +86,6 @@ ObjectProxy::Pointer ObjectInspector::object() const
 
 void ObjectInspector::changeFilter(const QString& pattern)
 {
-	m_propertySortModel->setFilterRegExp(QRegExp(pattern));
+	m_propertySortModel->setFilterRegularExpression(pattern);
 }
 

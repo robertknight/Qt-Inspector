@@ -26,9 +26,9 @@ int ObjectTreeModel::rowCount(const QModelIndex& parent) const
 	ObjectItem* parentItem = itemFromIndex(parent);
 	if (!parentItem)
 	{
-		return m_roots.count();
+		return m_roots.size();
 	}
-	return parentItem->children.count();
+	return parentItem->children.size();
 }
 
 void ObjectTreeModel::setRootObjects(const QList<ObjectProxy::Pointer>& roots)
@@ -78,7 +78,7 @@ QModelIndex ObjectTreeModel::index(int row, int column, const QModelIndex& paren
 		children = m_roots;
 	}
 
-	if (row >= children.count())
+	if (row >= children.size())
 	{
 		return QModelIndex();
 	}
@@ -127,7 +127,7 @@ QVariant ObjectTreeModel::data(const QModelIndex& index, int role) const
 	{
 		return QVariant();
 	}
-	
+
 	ObjectProxy::Pointer object = item->object;
 
 	switch (role)
@@ -194,7 +194,7 @@ ObjectTreeModel::ObjectItem* ObjectTreeModel::createItem(ObjectProxy::Pointer ob
 	Q_FOREACH(ObjectProxy::Pointer child, object->children())
 	{
 		if (! filter || filter->accepts(child))
-		{ 
+		{
 			item->children << createItem(child,item,filter);
 		}
 	}

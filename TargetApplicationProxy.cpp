@@ -13,7 +13,7 @@
 TargetApplicationProxy::TargetApplicationProxy()
 : m_socket(new QLocalSocket(this))
 {
-	connect(m_socket,SIGNAL(error(QLocalSocket::LocalSocketError)),
+	connect(m_socket,SIGNAL(errorOccurred(QLocalSocket::LocalSocketError)),
 	        this,SLOT(socketError(QLocalSocket::LocalSocketError)));
 	connect(m_socket,SIGNAL(stateChanged(QLocalSocket::LocalSocketState)),
 	        this,SLOT(socketStateChanged(QLocalSocket::LocalSocketState)));
@@ -146,7 +146,7 @@ void TargetApplicationProxy::updateProperty(int objectId, const ObjectProxy::Pro
 	request.mutable_propertyupdate()->set_name(property.name.toStdString());
 
 	QByteArray valueBuffer = VariantSerializer::encode(property.value);
-	request.mutable_propertyupdate()->set_value(std::string(valueBuffer.constData(),valueBuffer.count()));
+	request.mutable_propertyupdate()->set_value(std::string(valueBuffer.constData(),valueBuffer.size()));
 	request.mutable_propertyupdate()->set_iswritable(true);
 
 	sendRequest(request,&response);
@@ -181,13 +181,13 @@ bool TargetApplicationProxy::sendRequest(const service::InspectorRequest& reques
 		return false;
 	}
 
-	QByteArray requestData(request.ByteSize(),0);
-	request.SerializeToArray(requestData.data(),requestData.count());
+	QByteArray requestData(request.ByteSizeLong(),0);
+	request.SerializeToArray(requestData.data(),requestData.size());
 	QByteArray messageData = NetstringWriter::toMessage(requestData);
 	int bytesWritten = m_socket->write(messageData);
-	if (bytesWritten != messageData.count())
+	if (bytesWritten != messageData.size())
 	{
-		qWarning() << "Tried to write" << messageData.count() << "bytes to helper but only sent" << bytesWritten;
+		qWarning() << "Tried to write" << messageData.size() << "bytes to helper but only sent" << bytesWritten;
 	}
 	m_socket->waitForBytesWritten();
 
@@ -201,9 +201,9 @@ bool TargetApplicationProxy::sendRequest(const service::InspectorRequest& reques
 			return false;
 		}
 		QByteArray data = m_socket->readAll();
-		m_messageReader.parse(data.constData(),data.count());
+		m_messageReader.parse(data.constData(),data.size());
 	}
-	
+
 	if (m_messageReader.messageCount() < 1)
 	{
 		return false;
