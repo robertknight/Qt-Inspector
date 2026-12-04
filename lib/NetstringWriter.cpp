@@ -20,6 +20,6 @@ QByteArray NetstringWriter::toMessage(const QByteArray& data)
 {
 	QByteArray message;
 	NetstringWriter writer(&message);
-	writer.writeMessage(data.constData(),data.count());
+	writer.writeMessage(data.constData(),data.size());
 	return message;
 }

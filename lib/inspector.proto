@@ -1,3 +1,5 @@
+syntax = "proto2";
+
 package service;
 
 message QtObject
@@ -18,12 +20,12 @@ message QtObject
 	optional string objectName = 3;
 	repeated int32 childId = 5;
 	optional int64 address = 6;
-	
+
 	// type-specific object properties
 	repeated Property property = 4;
 }
 
-message InspectorRequest 
+message InspectorRequest
 {
 	enum RequestType
 	{

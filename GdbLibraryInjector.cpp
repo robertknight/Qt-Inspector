@@ -4,6 +4,7 @@
 #include <QtCore/QLibrary>
 #include <QtCore/QProcess>
 #include <QtCore/QTextStream>
+#include <QtCore5Compat/QRegExp>
 
 #include <QtDebug>
 
@@ -14,7 +15,7 @@ void GdbLibraryInjector::logToFile(QProcess* gdbProcess, QTextStream* stream)
 	QFile gdbLogFile("gdb.log");
 	gdbLogFile.open(QIODevice::WriteOnly | QIODevice::Append);
 	QTextStream logStream(&gdbLogFile);
-	logStream << QString("== gdb output for process %1 ==\n").arg(gdbProcess->pid());
+	logStream << QString("== gdb output for process %1 ==\n").arg(gdbProcess->processId());
 	logStream << stream->readAll();
 }
 

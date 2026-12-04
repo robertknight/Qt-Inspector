@@ -12,15 +12,17 @@ void StartupHelper::runInitFunc()
 
 void StartupHelper::doWait()
 {
-	while (QCoreApplication::startingUp())
-	{
-		PlatformUtils::msleep(100);
-	}
-	QMetaObject::invokeMethod(this, "runInitFunc", Qt::QueuedConnection);
 }
 
 void StartupHelper::watchForStartup()
 {
-	QtConcurrent::run(this, &StartupHelper::doWait);
+	QThreadPool::globalInstance()->start([this]{
+		while (QCoreApplication::startingUp())
+		{
+			PlatformUtils::msleep(100);
+		}
+		QMetaObject::invokeMethod(this, "runInitFunc", Qt::QueuedConnection);
+
+	});
 }
 
