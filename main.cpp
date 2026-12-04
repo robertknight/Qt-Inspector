@@ -8,6 +8,7 @@
 #include "lib/InspectorServer.h"
 #include "lib/ObjectProxy.h"
 #include "lib/PlatformUtils.h"
+#include "lib/StartupHelper.h"
 
 #include <QApplication>
 #include <QtCore/QLibrary>
@@ -15,6 +16,7 @@
 #include <QtCore/QProcess>
 
 #include <QtDebug>
+#include <QThreadPool>
 
 QString injectorLibPath()
 {
@@ -37,7 +39,8 @@ int main(int argc, char** argv)
 	if (args.size() < 2)
 	{
 		qWarning() << "Usage: qtinspector <pid>|<program> (<args>...)";
-		return -1;
+		StartupHelper::release();
+		return 2;
 	}
 
 	QProcess process;
@@ -52,7 +55,7 @@ int main(int argc, char** argv)
 #endif
 		if (!injector->inject(targetPid, injectorLibPath(), "qtInspectorInit"))
 		{
-			return false;
+			return 1;
 		}
 	}
 	else
@@ -67,7 +70,7 @@ int main(int argc, char** argv)
 		}
 		if (!injector->startAndInject(args.at(1),programArgs,injectorLibPath(),"qtInspectorInit",&targetPid))
 		{
-			return false;
+			return 1;
 		}
 	}
 
