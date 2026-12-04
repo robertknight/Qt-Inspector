@@ -15,18 +15,19 @@ class StartupHelper : public QObject
 		{}
 
 		void watchForStartup();
-		
+		static void release();
 
 	Q_SIGNALS:
 		void startupComplete();
 
 	private Q_SLOTS:
-		void runInitFunc();	
+		void runInitFunc();
 
 	private:
 		void doWait();
 
 		InitFunc m_initFunc;
+		static QAtomicInt m_released;
 };
 
 
