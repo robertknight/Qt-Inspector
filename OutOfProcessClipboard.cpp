@@ -12,7 +12,11 @@ OutOfProcessClipboard::OutOfProcessClipboard(QObject* parent)
 void OutOfProcessClipboard::setText(const QString& text)
 {
 	QFile tempFile("/tmp/qt-widget-inspector-clipboard");
-	tempFile.open(QIODevice::WriteOnly | QIODevice::Truncate);
+	if (!tempFile.open(QIODevice::WriteOnly | QIODevice::Truncate))
+	{
+		emit error(QString("Unable to write clipboard text to %1: %2").arg(tempFile.fileName(), tempFile.errorString()));
+		return;
+	}
 	tempFile.write(text.toUtf8());
 	tempFile.close();
 

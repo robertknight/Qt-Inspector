@@ -21,14 +21,14 @@ QVariant ObjectPropertyModel::toEditValue(const QVariant& value)
 	// of common value types.
 	switch (value.userType())
 	{
-		case QVariant::Size:
-		case QVariant::SizeF:
+		case QMetaType::QSize:
+		case QMetaType::QSizeF:
 			{
 				QSize size = value.toSize();
 				return QString("%1 x %2").arg(size.width()).arg(size.height());
 			}
-		case QVariant::Rect:
-		case QVariant::RectF:
+		case QMetaType::QRect:
+		case QMetaType::QRectF:
 			{
 				QRect rect = value.toRect();
 				return QString("(%1,%2) (%3,%4)").arg(rect.left()).arg(rect.top()).arg(rect.width()).arg(rect.height());

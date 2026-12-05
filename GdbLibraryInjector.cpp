@@ -13,7 +13,11 @@
 void GdbLibraryInjector::logToFile(QProcess* gdbProcess, QTextStream* stream)
 {
 	QFile gdbLogFile("gdb.log");
-	gdbLogFile.open(QIODevice::WriteOnly | QIODevice::Append);
+	if (!gdbLogFile.open(QIODevice::WriteOnly | QIODevice::Append))
+	{
+		qWarning() << "Unable to open gdb log file" << gdbLogFile.fileName() << gdbLogFile.errorString();
+		return;
+	}
 	QTextStream logStream(&gdbLogFile);
 	logStream << QString("== gdb output for process %1 ==\n").arg(gdbProcess->processId());
 	logStream << stream->readAll();

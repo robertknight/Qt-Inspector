@@ -182,7 +182,11 @@ bool TargetApplicationProxy::sendRequest(const service::InspectorRequest& reques
 	}
 
 	QByteArray requestData(request.ByteSizeLong(),0);
-	request.SerializeToArray(requestData.data(),requestData.size());
+	if (!request.SerializeToArray(requestData.data(),requestData.size()))
+	{
+		qWarning() << "Failed to serialize request to helper";
+		return false;
+	}
 	QByteArray messageData = NetstringWriter::toMessage(requestData);
 	int bytesWritten = m_socket->write(messageData);
 	if (bytesWritten != messageData.size())
@@ -210,7 +214,11 @@ bool TargetApplicationProxy::sendRequest(const service::InspectorRequest& reques
 	}
 
 	QByteArray responseData = m_messageReader.nextMessage();
-	response->ParseFromArray(responseData.constData(),responseData.size());
+	if (!response->ParseFromArray(responseData.constData(),responseData.size()))
+	{
+		qWarning() << "Failed to parse response of" << responseData.size() << "bytes from helper";
+		return false;
+	}
 
 	return true;
 }
