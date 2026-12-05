@@ -20,7 +20,7 @@
 
 QString injectorLibPath()
 {
-#if defined(Q_OS_LINUX) || defined(Q_OS_MAC)
+#if defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
 	// get path of shared library containing the qtInspectorInit entry
 	// point. See notes about this in CMakeLists.txt
 	return PlatformUtils::binaryPath(reinterpret_cast<void*>(&qtInspectorInit));

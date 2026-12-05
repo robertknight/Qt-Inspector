@@ -18,7 +18,10 @@ class LogFile
 		LogFile(const QString& fileName)
 		{
 			m_file.setFileName(fileName);
-			m_file.open(QIODevice::WriteOnly);
+			if (!m_file.open(QIODevice::WriteOnly))
+			{
+				qWarning() << "Unable to open log file" << fileName << m_file.errorString();
+			}
 			m_stream.setDevice(&m_file);
 		}
 

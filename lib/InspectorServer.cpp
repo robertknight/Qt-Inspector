@@ -76,11 +76,19 @@ void InspectorServer::readFromSocket(QLocalSocket* socket)
 		service::InspectorRequest request;
 		service::InspectorResponse response;
 
-		request.ParseFromArray(message.constData(),message.size());
+		if (!request.ParseFromArray(message.constData(),message.size()))
+		{
+			*m_log << "failed to parse request of " << message.size() << " bytes\n";
+			continue;
+		}
 		handleRequest(request,&response);
 
 		QByteArray responseData(response.ByteSizeLong(),0);
-		response.SerializeToArray(responseData.data(),responseData.size());
+		if (!response.SerializeToArray(responseData.data(),responseData.size()))
+		{
+			*m_log << "failed to serialize response\n";
+			continue;
+		}
 
 		socket->write(NetstringWriter::toMessage(responseData));
 
