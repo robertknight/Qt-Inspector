@@ -35,14 +35,7 @@ WidgetInspector::WidgetInspector(RootObjectList* rootList, QWidget* parent)
 	m_objectTree->header()->setVisible(false);
 	m_objectTree->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
 	m_objectTree->setModel(m_objectModel);
-
-#if QT_VERSION >= QT_VERSION_CHECK(5,0,0)
-	m_objectTree->header()->setSectionResizeMode(0,QHeaderView::ResizeToContents);
-#else
-	m_objectTree->header()->setResizeMode(0,QHeaderView::ResizeToContents);
-#endif
-
-	m_objectTree->header()->setStretchLastSection(false);
+	m_objectTree->header()->setStretchLastSection(true);
 
 	connect(m_objectTree->selectionModel(),SIGNAL(currentChanged(QModelIndex,QModelIndex)),
 	        this,SLOT(selectionChanged(QModelIndex,QModelIndex)));
