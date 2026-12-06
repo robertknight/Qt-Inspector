@@ -77,6 +77,7 @@ void ObjectInspector::setObject(ObjectProxy::Pointer object)
 	m_currentObject = object;
 	m_model->setObject(object);
 	m_propertySortModel->sort(0,Qt::AscendingOrder);
+	m_propertyView->resizeColumnToContents(0);
 }
 
 ObjectProxy::Pointer ObjectInspector::object() const
